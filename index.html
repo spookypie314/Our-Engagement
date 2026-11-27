@@ -30,6 +30,14 @@
       weddingDayOfWeek: "Thursday",
       weddingMuhurat: "07:15 PM Onwards",
 
+      // Wedding Date Reveal Specific Audio
+      revealAudioTrack: {
+        name: "Sajan Sajan (Remix)",
+        artist: "Abhishek Mehra",
+        url: "https://raw.githubusercontent.com/spookypie314/Our-Engagement/refs/heads/main/media/Sajan%20Sajan%20remix%20_%20by%20Abhishek%20Mehra_46_263.mp3",
+        image: "https://placehold.co/200x200/171614/c5a059?text=11.02.27"
+      },
+
       // Default Playlist Audio Links
       defaultPlaylistSongs: [
         {
@@ -49,11 +57,11 @@
   />
   <title>Pankaj &amp; Renu — Wedding Announcement &amp; Memories</title>
 
-  <!-- Google Fonts: Luxury Serif & Regal Devanagari -->
+  <!-- Google Fonts: Luxury Serif, Regal Devanagari & Noir Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Rozha+One&family=Noto+Serif+Devanagari:wght@400;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600;1,700&family=Montserrat:wght@300;400;500;600;700;800&family=Rozha+One&family=Noto+Serif+Devanagari:wght@400;600&display=swap"
     rel="stylesheet"
   />
 
@@ -98,6 +106,17 @@
 
     .devanagari-sacred {
       font-family: var(--font-devanagari);
+    }
+
+    .font-gotham-display {
+      font-family: 'Anton', Impact, 'Arial Black', sans-serif;
+      letter-spacing: 0.02em;
+      line-height: 0.96;
+    }
+
+    .font-gotham-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
     }
 
     .gold-accent {
@@ -185,6 +204,69 @@
       cursor: crosshair;
       border-radius: 1rem;
       touch-action: none;
+    }
+
+    /* Gotham Motion Stage Animations inside Scratch Reveal */
+    .gotham-vignette {
+      background: radial-gradient(
+        circle at center,
+        rgba(0, 0, 0, 0) 46%,
+        rgba(0, 0, 0, 0.62) 100%
+      );
+      pointer-events: none;
+    }
+
+    @keyframes softDissolvePulse {
+      0% { opacity: 0.24; }
+      100% { opacity: 0; }
+    }
+    .dissolve-pulse-active {
+      animation: softDissolvePulse 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes beamLeftSway {
+      0%, 100% { transform: rotate(-28deg) scaleY(1); }
+      50% { transform: rotate(-25.5deg) scaleY(1.03); }
+    }
+    @keyframes beamRightSway {
+      0%, 100% { transform: rotate(28deg) scaleY(1); }
+      50% { transform: rotate(25.5deg) scaleY(1.03); }
+    }
+    .beam-left {
+      transform-origin: bottom center;
+      animation: beamLeftSway 5.5s ease-in-out infinite;
+    }
+    .beam-right {
+      transform-origin: bottom center;
+      animation: beamRightSway 5.5s ease-in-out infinite;
+    }
+
+    @keyframes signalPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 12px rgba(255, 72, 112, 0.85))
+                drop-shadow(0 0 28px rgba(255, 50, 95, 0.55));
+        transform: scale(1);
+      }
+      50% {
+        filter: drop-shadow(0 0 18px rgba(255, 92, 130, 1))
+                drop-shadow(0 0 38px rgba(255, 50, 95, 0.72));
+        transform: scale(1.025);
+      }
+    }
+    .bat-signal-glow {
+      animation: signalPulse 3.2s ease-in-out infinite;
+    }
+
+    .scene-layer {
+      transition: opacity 860ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1300ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .scene-panel {
+      transition: opacity 780ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1050ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
 
     /* Vibrant Border Glow */
@@ -293,29 +375,248 @@
           Together with our families, with immense joy we invite you to celebrate our sacred union.
         </p>
 
-        <!-- Golden Scratch & View Card for Wedding Date (Compact Height) -->
+        <!-- Golden Scratch & Gotham Wedding Reveal Video Stage (Unified 16:9 Cinematic Ratio) -->
         <div class="mb-6">
           <div class="flex items-center justify-center mb-2 px-1">
-            <span class="text-[10px] tracking-[0.16em] uppercase text-[#e5c378] font-semibold flex items-center gap-1.5">
+            <span id="scratchPromptLabel" class="text-[10px] tracking-[0.16em] uppercase text-[#e5c378] font-semibold flex items-center gap-1.5">
               <span>✨</span> Scratch to Reveal Wedding Date
             </span>
           </div>
 
-          <div class="scratch-container relative w-full h-20 sm:h-24 rounded-2xl bg-[#121210] border-2 border-[#c5a059]/50 overflow-hidden shadow-inner flex flex-col items-center justify-center p-3 text-center">
+          <div
+            id="scratchRevealBox"
+            class="scratch-container relative w-full aspect-video rounded-2xl bg-[#14171d] border-2 border-[#c5a059]/55 overflow-hidden shadow-[0_14px_40px_rgba(0,0,0,0.85)] flex flex-col items-center justify-center text-center"
+          >
             <!-- Interactive Golden Scratch Canvas Layer -->
-            <canvas id="scratchCanvas" class="absolute inset-0 z-20 w-full h-full cursor-crosshair touch-none"></canvas>
+            <canvas id="scratchCanvas" class="absolute inset-0 z-30 w-full h-full cursor-crosshair touch-none"></canvas>
 
-            <!-- Hidden Secret Wedding Date Content -->
-            <div id="scratchSecretContent" class="absolute inset-0 z-10 flex flex-col items-center justify-center p-2 text-center bg-gradient-to-br from-[#1c1b18] to-[#121210] opacity-0 transition-opacity duration-300">
-              <p class="text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-[#e5c378] font-semibold mb-0.5">
-                WEDDING DATE ANNOUNCED
-              </p>
-              <h3 class="couple-title text-lg sm:text-2xl text-[#f7f3ee] font-normal tracking-wide">
-                <span style="font-family: Montserrat, sans-serif; font-weight: 500;">11</span><sup>th</sup> February <span style="font-family: Montserrat, sans-serif; font-weight: 500;">2027</span>
-              </h3>
-              <p class="text-[10px] sm:text-[11px] text-[#b5a48b] font-light">
-                Thursday
-              </p>
+            <!-- Gotham Motion Invitation Video Stage (Exact Same 16:9 Frame, Plays Once & Stops at 11.02.27) -->
+            <div
+              id="scratchSecretContent"
+              class="absolute inset-0 z-10 w-full h-full overflow-hidden bg-[#14171d] opacity-0 transition-opacity duration-300"
+            >
+              <!-- Dynamic Scene Backdrop -->
+              <div id="gothamBackdrop" class="scene-layer absolute inset-0"></div>
+
+              <!-- Scene 2: Batman Silhouette / Shadow in Rain -->
+              <div
+                id="gothamShadowLayer"
+                class="scene-layer absolute inset-0 flex items-center justify-center pointer-events-none opacity-0 scale-105 overflow-hidden"
+              >
+                <svg
+                  viewBox="0 0 1280 720"
+                  class="w-full h-full object-cover"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <radialGradient id="shadowBacklight" cx="54%" cy="44%" r="58%">
+                      <stop offset="0%" stop-color="#ff3b6b" stop-opacity="0.95" />
+                      <stop offset="45%" stop-color="#c91d32" stop-opacity="0.88" />
+                      <stop offset="100%" stop-color="#2b0914" stop-opacity="0.98" />
+                    </radialGradient>
+                    <linearGradient id="batmanShadowFill" x1="20%" y1="10%" x2="80%" y2="95%">
+                      <stop offset="0%" stop-color="#17121c" />
+                      <stop offset="55%" stop-color="#0b080e" />
+                      <stop offset="100%" stop-color="#050407" />
+                    </linearGradient>
+                    <linearGradient id="shadowRimLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ff7aa2" stop-opacity="0.85" />
+                      <stop offset="50%" stop-color="#93c5fd" stop-opacity="0.45" />
+                      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.15" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="1280" height="720" fill="url(#shadowBacklight)" />
+                  <circle cx="675" cy="335" r="245" fill="#ff4d79" opacity="0.16" />
+                  <g transform="translate(655, 390)">
+                    <path
+                      d="M -390,340 C -335,215 -225,132 -95,108 L 215,108 C 315,140 385,222 425,340 Z"
+                      fill="url(#batmanShadowFill)"
+                    />
+                    <path d="M -88,24 L -132,-168 L -38,-8 Z" fill="url(#batmanShadowFill)" />
+                    <path d="M 34,14 L 14,-170 L 84,-12 Z" fill="url(#batmanShadowFill)" />
+                    <path
+                      d="M -98,14 C -95,-38 -45,-68 18,-65 C 82,-62 128,-18 132,44 C 135,106 110,164 76,204 L 38,230 L -22,224 L -56,186 L -72,140 L -122,122 L -110,94 L -142,74 L -118,50 L -98,34 Z"
+                      fill="url(#batmanShadowFill)"
+                      stroke="url(#shadowRimLight)"
+                      stroke-width="2.5"
+                    />
+                    <path d="M -98,42 C -70,36 -40,40 -18,52 C -44,56 -74,56 -98,52 Z" fill="#050508" />
+                    <path d="M -88,46 L -44,48 L -60,52 Z" fill="#ffe4e6" opacity="0.9" />
+                    <path d="M -185,245 C -145,178 -85,145 -22,138" fill="none" stroke="#fb7185" stroke-width="1.8" opacity="0.32" />
+                    <path d="M 105,142 C 165,165 215,218 245,305" fill="none" stroke="#fb7185" stroke-width="1.8" opacity="0.28" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Scene 3: Twin Searchlights & Gotham Skyline Layer -->
+              <div
+                id="gothamSkylineLayer"
+                class="scene-layer absolute inset-0 pointer-events-none opacity-0 scale-105 overflow-hidden"
+              >
+                <div
+                  class="beam-left absolute bottom-[14%] left-[38%] -translate-x-1/2 w-[16%] min-w-[48px] max-w-[120px] h-[95%] opacity-55"
+                  style="background: linear-gradient(to top, rgba(255, 105, 145, 0.72), rgba(255, 75, 125, 0.14) 68%, transparent 100%); clip-path: polygon(36% 100%, 64% 100%, 96% 0%, 4% 0%);"
+                ></div>
+                <div
+                  class="beam-right absolute bottom-[14%] left-[62%] -translate-x-1/2 w-[16%] min-w-[48px] max-w-[120px] h-[95%] opacity-55"
+                  style="background: linear-gradient(to top, rgba(255, 105, 145, 0.72), rgba(255, 75, 125, 0.14) 68%, transparent 100%); clip-path: polygon(36% 100%, 64% 100%, 96% 0%, 4% 0%);"
+                ></div>
+
+                <!-- Glowing Bat-Signal Emblem -->
+                <div
+                  class="bat-signal-glow absolute top-[12%] left-1/2 -translate-x-1/2 w-[26%] min-w-[76px] max-w-[140px] aspect-[16/10] flex items-center justify-center"
+                >
+                  <svg viewBox="0 0 240 150" class="w-full h-full overflow-visible" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="signalOvalGrad" cx="50%" cy="50%" r="55%">
+                        <stop offset="0%" stop-color="#ffd1dc" />
+                        <stop offset="48%" stop-color="#ff5e82" />
+                        <stop offset="85%" stop-color="#e11d48" />
+                        <stop offset="100%" stop-color="#be123c" stop-opacity="0.85" />
+                      </radialGradient>
+                    </defs>
+                    <ellipse
+                      cx="120"
+                      cy="75"
+                      rx="104"
+                      ry="62"
+                      fill="url(#signalOvalGrad)"
+                      stroke="#ffe4e6"
+                      stroke-width="2.5"
+                    />
+                    <path
+                      d="M120,46 L112,61 L102,47 L96,63 C78,56 54,60 32,76 C46,84 54,94 56,105 C68,96 80,94 90,101 C96,95 104,95 110,103 L120,116 L130,103 C136,95 144,95 150,101 C160,94 172,96 184,105 C186,94 194,84 208,76 C186,60 162,56 144,63 L138,47 L128,61 Z"
+                      fill="#190810"
+                    />
+                  </svg>
+                </div>
+
+                <!-- Gotham City Skyline Silhouette -->
+                <svg
+                  viewBox="0 0 1280 220"
+                  preserveAspectRatio="none"
+                  class="absolute bottom-0 inset-x-0 w-full h-[24%]"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="#14070d"
+                    d="M0,220 L0,130 L42,130 L42,96 L64,96 L64,142 L95,142 L95,74 L112,74 L112,52 L124,52 L124,74 L148,74 L148,148 L185,148 L185,108 L226,108 L226,154 L268,154 L268,84 L290,84 L290,60 L302,60 L302,84 L328,84 L328,140 L372,140 L372,116 L418,116 L418,156 L465,156 L465,92 L505,92 L505,134 L548,134 L548,102 L592,102 L592,150 L640,150 L640,78 L664,78 L664,46 L676,46 L676,78 L704,78 L704,144 L752,144 L752,110 L796,110 L796,152 L840,152 L840,88 L882,88 L882,136 L928,136 L928,72 L954,72 L954,44 L966,44 L966,72 L994,72 L994,146 L1042,146 L1042,104 L1088,104 L1088,150 L1132,150 L1132,94 L1176,94 L1176,138 L1220,138 L1220,112 L1280,112 L1280,220 Z"
+                  />
+                </svg>
+              </div>
+
+              <!-- Rain & Flying Bats Canvas -->
+              <canvas id="gothamFxCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+              <!-- SCENE 1: Dark Rainy Teaser -->
+              <div
+                id="gothamSceneTeaser"
+                class="gotham-scene-panel scene-panel absolute inset-0 flex flex-col items-center justify-center text-center px-3 opacity-0 translate-y-2 pointer-events-none"
+              >
+                <p class="text-[9px] sm:text-xs font-bold tracking-[0.22em] uppercase text-slate-200/90 mb-1.5 drop-shadow">
+                  THE CITY NEVER SAW THIS COMING
+                </p>
+                <h3 class="font-gotham-display text-[#dc2f35] text-4xl sm:text-6xl uppercase tracking-wide drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
+                  THE WEDDING
+                </h3>
+              </div>
+
+              <!-- SCENE 2: Batman Shadow in Rain -->
+              <div
+                id="gothamSceneOfficial"
+                class="gotham-scene-panel scene-panel absolute inset-0 flex flex-col items-center justify-end pb-[10%] text-center px-3 opacity-0 translate-y-2 pointer-events-none"
+              >
+                <h3 class="font-gotham-display text-[#e12d39] text-3xl sm:text-5xl uppercase tracking-wide drop-shadow-[0_3px_14px_rgba(0,0,0,0.9)]">
+                  IT&apos;S OFFICIAL
+                </h3>
+                <p class="text-[9px] sm:text-xs font-bold tracking-[0.24em] uppercase text-rose-100/95 mt-1 drop-shadow">
+                  WE ARE GETTING MARRIED
+                </p>
+              </div>
+
+              <!-- SCENE 3: Gotham Skyline & Bat-Signal -->
+              <div
+                id="gothamSceneSkyline"
+                class="gotham-scene-panel scene-panel absolute inset-0 flex flex-col items-center justify-end pb-[15%] text-center px-3 opacity-0 translate-y-2 pointer-events-none"
+              >
+                <h3 class="font-gotham-display text-[#ff3b5c] text-3xl sm:text-5xl uppercase tracking-wide drop-shadow-[0_3px_16px_rgba(0,0,0,0.95)]">
+                  PANKAJ AND RENU
+                </h3>
+                <p class="text-[8px] sm:text-[11px] font-bold tracking-[0.2em] uppercase text-rose-200/90 mt-1 drop-shadow">
+                  WHEN THE NIGHT CALLS, WE ANSWER
+                </p>
+              </div>
+
+              <!-- SCENE 4: Crimson Poster -->
+              <div
+                id="gothamScenePoster"
+                class="gotham-scene-panel scene-panel absolute inset-0 flex items-center justify-between px-4 sm:px-8 py-3 opacity-0 scale-[0.985] pointer-events-none"
+              >
+                <div class="h-full flex items-center justify-center w-7 sm:w-11 shrink-0">
+                  <span
+                    class="font-gotham-display text-[#0d0e12] text-2xl sm:text-4xl tracking-wider whitespace-nowrap"
+                    style="writing-mode: vertical-rl; transform: rotate(180deg);"
+                  >
+                    PANKAJ
+                  </span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center text-center px-1 z-10">
+                  <span class="text-[9px] sm:text-xs font-extrabold tracking-[0.26em] uppercase text-[#111318]">
+                    THE
+                  </span>
+                  <h3 class="font-gotham-display text-[#0e0f13] text-4xl sm:text-6xl tracking-tight uppercase">
+                    WEDDING
+                  </h3>
+                  <span class="font-gotham-serif font-bold text-[#14151a] text-base sm:text-xl -mt-1">
+                    of the year
+                  </span>
+                </div>
+
+                <div class="h-full flex items-center justify-center w-7 sm:w-11 shrink-0">
+                  <span
+                    class="font-gotham-display text-[#0d0e12] text-2xl sm:text-4xl tracking-wider whitespace-nowrap"
+                    style="writing-mode: vertical-rl;"
+                  >
+                    RENU
+                  </span>
+                </div>
+              </div>
+
+              <!-- SCENE 5: Save The Date Finale (Stops and holds permanently here!) -->
+              <div
+                id="gothamSceneFinale"
+                class="gotham-scene-panel scene-panel absolute inset-0 flex flex-col items-center justify-center text-center px-3 opacity-0 scale-[0.98] pointer-events-none"
+              >
+                <p class="text-[9px] sm:text-xs font-bold tracking-[0.26em] uppercase text-slate-200/90 mb-1.5 drop-shadow">
+                  SAVE THE NIGHT • THURSDAY
+                </p>
+                <div class="font-gotham-display text-[#e02b36] text-5xl sm:text-7xl tracking-wider drop-shadow-[0_4px_22px_rgba(224,43,54,0.45)]">
+                  11.02.27
+                </div>
+                <p class="text-[10px] sm:text-xs font-bold tracking-[0.24em] uppercase text-[#f7f3ee] mt-1.5 drop-shadow">
+                  11TH FEBRUARY 2027 • BE THERE.
+                </p>
+              </div>
+
+              <!-- Soft Cross-Dissolve Transition Veil -->
+              <div
+                id="gothamDissolveVeil"
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-rose-950/35 via-white/20 to-slate-900/35 opacity-0"
+              ></div>
+
+              <!-- Vignette -->
+              <div class="gotham-vignette absolute inset-0"></div>
+
+              <!-- Thin Timeline Progress Strip -->
+              <div class="absolute bottom-0 inset-x-0 h-0.5 bg-black/50">
+                <div
+                  id="gothamProgressBar"
+                  class="h-full bg-gradient-to-r from-red-600 via-rose-400 to-red-500 w-0"
+                ></div>
+              </div>
             </div>
           </div>
         </div>
@@ -528,7 +829,7 @@
   <!-- ==========================================================================
        IMMERSE MUSIC WIDGET & PLAYER OVERLAY (ATTACHED ICON + BAR DESIGN)
        ========================================================================== -->
-  <!-- Hidden Audio Element -->
+  <!-- Hidden Audio Element (Preloaded on load) -->
   <audio id="globalAudioPlayer" preload="auto"></audio>
 
   <!-- Unified Bottom-Left Music Icon & Attached Flashcard Container -->
@@ -1296,11 +1597,314 @@
     }
 
     // ==========================================================================
+    // GOTHAM MOTION INVITATION CONTROLLER (PLAYS ONCE ON SCRATCH & STOPS AT 11.02.27)
+    // ==========================================================================
+    let gothamController = null;
+
+    function initGothamRevealAnimation() {
+      const stageEl = document.getElementById("scratchSecretContent");
+      const backdropEl = document.getElementById("gothamBackdrop");
+      const shadowLayerEl = document.getElementById("gothamShadowLayer");
+      const skylineLayerEl = document.getElementById("gothamSkylineLayer");
+      const dissolveVeilEl = document.getElementById("gothamDissolveVeil");
+      const progressBarEl = document.getElementById("gothamProgressBar");
+      const fxCanvas = document.getElementById("gothamFxCanvas");
+      const scenePanels = Array.from(document.querySelectorAll(".gotham-scene-panel"));
+
+      if (!stageEl || !fxCanvas) return null;
+      const ctx = fxCanvas.getContext("2d");
+
+      const TOTAL_DURATION = 18.0; // Smooth 18s sequence stopping permanently at Scene 5 (11.02.27)
+      const SCENES = [
+        {
+          id: 0,
+          start: 0.0,
+          end: 3.4,
+          panelId: "gothamSceneTeaser",
+          backdrop: "linear-gradient(180deg, #1b212c 0%, #151821 55%, #231218 100%)",
+          showShadow: false,
+          showSkyline: false,
+          rainColor: "rgba(180, 198, 225, 0.24)",
+          batColor: "#090b0f",
+          batCount: 12
+        },
+        {
+          id: 1,
+          start: 3.4,
+          end: 6.8,
+          panelId: "gothamSceneOfficial",
+          backdrop: "linear-gradient(160deg, #c9252b 0%, #7d1116 100%)",
+          showShadow: true,
+          showSkyline: false,
+          rainColor: "rgba(255, 190, 195, 0.24)",
+          batColor: "#110608",
+          batCount: 11
+        },
+        {
+          id: 2,
+          start: 6.8,
+          end: 11.0,
+          panelId: "gothamSceneSkyline",
+          backdrop: "linear-gradient(180deg, #28101c 0%, #3b1324 52%, #1d0912 100%)",
+          showShadow: false,
+          showSkyline: true,
+          rainColor: "rgba(255, 165, 195, 0.2)",
+          batColor: "#14060c",
+          batCount: 13
+        },
+        {
+          id: 3,
+          start: 11.0,
+          end: 14.5,
+          panelId: "gothamScenePoster",
+          backdrop: "linear-gradient(135deg, #d8383b 0%, #c82a2d 55%, #a81c20 100%)",
+          showShadow: false,
+          showSkyline: false,
+          rainColor: "rgba(20, 12, 14, 0.28)",
+          batColor: "#121013",
+          batCount: 10
+        },
+        {
+          id: 4,
+          start: 14.5,
+          end: 18.0,
+          panelId: "gothamSceneFinale",
+          backdrop: "linear-gradient(180deg, #171a22 0%, #1d1117 65%, #2b1016 100%)",
+          showShadow: false,
+          showSkyline: false,
+          rainColor: "rgba(220, 150, 165, 0.24)",
+          batColor: "#0b0c10",
+          batCount: 9
+        }
+      ];
+
+      let isRunning = false;
+      let isCompleted = false;
+      let elapsed = 0;
+      let lastFrameTime = performance.now();
+      let activeSceneId = -1;
+      let stageWidth = 520;
+      let stageHeight = 260;
+
+      const raindrops = [];
+      const bats = [];
+
+      function resizeFx() {
+        const rect = stageEl.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        stageWidth = Math.max(rect.width, 260);
+        stageHeight = Math.max(rect.height, 140);
+        fxCanvas.width = Math.floor(stageWidth * dpr);
+        fxCanvas.height = Math.floor(stageHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initParticles() {
+        raindrops.length = 0;
+        for (let i = 0; i < 65; i++) {
+          raindrops.push({
+            x: Math.random() * 800,
+            y: Math.random() * 450,
+            len: 8 + Math.random() * 14,
+            speed: 320 + Math.random() * 280,
+            drift: -30 - Math.random() * 22,
+            width: 0.7 + Math.random() * 0.9
+          });
+        }
+
+        bats.length = 0;
+        for (let i = 0; i < 14; i++) {
+          bats.push({
+            x: Math.random() * 640,
+            y: 25 + Math.random() * 240,
+            vx: (Math.random() > 0.35 ? 1 : -1) * (35 + Math.random() * 55),
+            vy: -12 + Math.random() * 24,
+            scale: 0.32 + Math.random() * 0.48,
+            flapPhase: Math.random() * Math.PI * 2,
+            flapSpeed: 10 + Math.random() * 7
+          });
+        }
+      }
+
+      function triggerDissolvePulse() {
+        if (!dissolveVeilEl) return;
+        dissolveVeilEl.classList.remove("dissolve-pulse-active");
+        void dissolveVeilEl.offsetWidth;
+        dissolveVeilEl.classList.add("dissolve-pulse-active");
+      }
+
+      function getSceneForTime(t) {
+        for (let i = 0; i < SCENES.length; i++) {
+          if (t >= SCENES[i].start && t < SCENES[i].end) {
+            return SCENES[i];
+          }
+        }
+        return SCENES[SCENES.length - 1];
+      }
+
+      function applyScene(scene, isTransition) {
+        if (backdropEl) backdropEl.style.background = scene.backdrop;
+
+        if (shadowLayerEl) {
+          shadowLayerEl.style.opacity = scene.showShadow ? "1" : "0";
+          shadowLayerEl.style.transform = scene.showShadow ? "scale(1.01)" : "scale(1.05)";
+        }
+
+        if (skylineLayerEl) {
+          skylineLayerEl.style.opacity = scene.showSkyline ? "1" : "0";
+          skylineLayerEl.style.transform = scene.showSkyline ? "scale(1.01)" : "scale(1.05)";
+        }
+
+        scenePanels.forEach((panel) => {
+          const isMatch = panel.id === scene.panelId;
+          panel.style.opacity = isMatch ? "1" : "0";
+          panel.style.transform = isMatch ? "scale(1) translateY(0px)" : "scale(0.985) translateY(6px)";
+        });
+
+        if (isTransition) {
+          triggerDissolvePulse();
+        }
+      }
+
+      function drawBat(b, color) {
+        const wingY = Math.sin(b.flapPhase) * 7 * b.scale;
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.scale(b.scale, b.scale);
+        ctx.fillStyle = color;
+
+        ctx.beginPath();
+        ctx.moveTo(0, 2);
+        ctx.quadraticCurveTo(-10, -8 + wingY, -20, -2 + wingY * 1.2);
+        ctx.quadraticCurveTo(-13, 3 + wingY * 0.5, -15, 8);
+        ctx.quadraticCurveTo(-8, 5, 0, 7);
+        ctx.quadraticCurveTo(8, 5, 15, 8);
+        ctx.quadraticCurveTo(13, 3 + wingY * 0.5, 20, -2 + wingY * 1.2);
+        ctx.quadraticCurveTo(10, -8 + wingY, 0, 2);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function renderFx(dt, scene) {
+        ctx.clearRect(0, 0, stageWidth, stageHeight);
+
+        ctx.save();
+        ctx.strokeStyle = scene.rainColor;
+        ctx.lineCap = "round";
+        for (let i = 0; i < raindrops.length; i++) {
+          const drop = raindrops[i];
+          drop.x += (drop.drift / 640) * stageWidth * dt;
+          drop.y += (drop.speed / 360) * stageHeight * dt;
+          if (drop.y > stageHeight + 20) {
+            drop.y = -15;
+            drop.x = Math.random() * (stageWidth + 80);
+          }
+          if (drop.x < -30) {
+            drop.x = stageWidth + 30;
+          }
+
+          ctx.lineWidth = drop.width;
+          ctx.beginPath();
+          ctx.moveTo(drop.x, drop.y);
+          ctx.lineTo(drop.x + drop.drift * 0.05, drop.y + drop.len * (stageHeight / 360));
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        const count = Math.min(scene.batCount, bats.length);
+        for (let i = 0; i < count; i++) {
+          const b = bats[i];
+          b.x += (b.vx / 640) * stageWidth * dt;
+          b.y += (b.vy / 360) * stageHeight * dt;
+          b.flapPhase += b.flapSpeed * dt;
+
+          if (b.x > stageWidth + 35) b.x = -30;
+          if (b.x < -35) b.x = stageWidth + 30;
+          if (b.y < 16) {
+            b.y = 16;
+            b.vy = Math.abs(b.vy);
+          } else if (b.y > stageHeight * 0.72) {
+            b.y = stageHeight * 0.72;
+            b.vy = -Math.abs(b.vy);
+          }
+          drawBat(b, scene.batColor);
+        }
+      }
+
+      function tick(now) {
+        const rawDt = (now - lastFrameTime) / 1000;
+        lastFrameTime = now;
+        const dt = Math.min(Math.max(rawDt, 0), 0.1);
+
+        if (isRunning && !isCompleted) {
+          elapsed += dt;
+          if (elapsed >= TOTAL_DURATION) {
+            // Stop permanently at the final wedding date scene (11.02.27)
+            elapsed = TOTAL_DURATION;
+            isCompleted = true;
+          }
+        }
+
+        const currentScene = getSceneForTime(elapsed);
+        if (currentScene.id !== activeSceneId) {
+          activeSceneId = currentScene.id;
+          applyScene(currentScene, elapsed > 0.05);
+        }
+
+        if (progressBarEl) {
+          const pct = clamp((elapsed / TOTAL_DURATION) * 100, 0, 100);
+          progressBarEl.style.width = `${pct.toFixed(2)}%`;
+        }
+
+        // Keep gentle rain & bats drifting softly even after the date stops at Scene 5
+        renderFx(dt, currentScene);
+        requestAnimationFrame(tick);
+      }
+
+      resizeFx();
+      initParticles();
+      activeSceneId = 0;
+      applyScene(SCENES[0], false);
+      window.addEventListener("resize", resizeFx);
+      requestAnimationFrame(tick);
+
+      return {
+        start() {
+          if (isRunning) return;
+          resizeFx();
+          elapsed = 0;
+          isRunning = true;
+          isCompleted = false;
+          lastFrameTime = performance.now();
+          activeSceneId = 0;
+          applyScene(SCENES[0], false);
+        },
+        resize: resizeFx
+      };
+    }
+
+    // ==========================================================================
     // SCRATCH CARD INITIALIZATION & LOGIC WITH LIGHT SHOWER EFFECT
     // ==========================================================================
     let isScratching = false;
     let scratchCanvas, scratchCtx;
     let isRevealed = false;
+    let hasTriggeredScratchExperience = false;
+
+    function triggerScratchExperienceOnce() {
+      if (hasTriggeredScratchExperience) return;
+      hasTriggeredScratchExperience = true;
+
+      // Start the Gotham video animation and play Sajan Sajan audio immediately on first scratch stroke
+      if (gothamController) {
+        gothamController.start();
+      }
+      if (typeof window.playRevealWeddingAudio === "function") {
+        window.playRevealWeddingAudio();
+      }
+    }
 
     function initScratchCard() {
       scratchCanvas = document.getElementById("scratchCanvas");
@@ -1326,14 +1930,14 @@
         scratchCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
 
         scratchCtx.fillStyle = "rgba(255, 255, 255, 0.25)";
-        for (let i = 0; i < 40; i++) {
+        for (let i = 0; i < 60; i++) {
           const rx = Math.random() * scratchCanvas.width;
           const ry = Math.random() * scratchCanvas.height;
           scratchCtx.fillRect(rx, ry, 2, 2);
         }
 
-        scratchCtx.font = "bold 12px Montserrat, sans-serif";
-        scratchCtx.fillStyle = "rgba(40, 30, 10, 0.65)";
+        scratchCtx.font = "bold 13px Montserrat, sans-serif";
+        scratchCtx.fillStyle = "rgba(40, 30, 10, 0.72)";
         scratchCtx.textAlign = "center";
         scratchCtx.textBaseline = "middle";
         scratchCtx.fillText("✨ SCRATCH HERE TO REVEAL WEDDING DATE ✨", scratchCanvas.width / 2, scratchCanvas.height / 2);
@@ -1346,9 +1950,10 @@
 
       function scratchAt(x, y) {
         if (!scratchCtx || isRevealed) return;
+        triggerScratchExperienceOnce();
         scratchCtx.globalCompositeOperation = "destination-out";
         scratchCtx.beginPath();
-        scratchCtx.arc(x, y, 26, 0, Math.PI * 2, false);
+        scratchCtx.arc(x, y, 32, 0, Math.PI * 2, false);
         scratchCtx.fill();
         checkScratchPercentage();
       }
@@ -1424,12 +2029,20 @@
       if (isRevealed) return;
       isRevealed = true;
       if (!scratchCanvas) return;
-      
+
+      const promptLabel = document.getElementById("scratchPromptLabel");
+      if (promptLabel) {
+        promptLabel.innerHTML = `<span>🎬</span> Wedding Date Announcement`;
+      }
+
       scratchCanvas.style.transition = "opacity 0.6s ease";
       scratchCanvas.style.opacity = "0";
       setTimeout(() => {
         scratchCanvas.style.display = "none";
       }, 600);
+
+      // Ensure video & Sajan Sajan audio are active
+      triggerScratchExperienceOnce();
 
       triggerLightShower();
     }
@@ -1440,7 +2053,7 @@
 
       for (let i = 0; i < 24; i++) {
         const particle = document.createElement("div");
-        particle.className = "absolute pointer-events-none rounded-full bg-[#e5c378]";
+        particle.className = "absolute pointer-events-none rounded-full bg-[#e5c378] z-40";
         const size = Math.random() * 6 + 3;
         particle.style.width = `${size}px`;
         particle.style.height = `${size}px`;
@@ -1469,6 +2082,7 @@
     let currentPlaylist = [];
     let currentTrackIndex = 0;
     let isPlaying = false;
+    let isRevealAudioActive = false;
 
     function initMusicPlayer() {
       const audioEl = document.getElementById("globalAudioPlayer");
@@ -1493,7 +2107,16 @@
       const durationReadout = document.getElementById("durationReadout");
       const volumeSlider = document.getElementById("volumeSlider");
 
-      // Load default songs if provided
+      const revealTrack = SITE_CONFIG.revealAudioTrack;
+
+      // Preload the wedding reveal song on page load so it plays smoothly without delay on scratch
+      if (revealTrack && revealTrack.url) {
+        audioEl.src = revealTrack.url;
+        audioEl.preload = "auto";
+        audioEl.load();
+      }
+
+      // Load default playlist songs (kept separate so clicking music icon directly plays the existing playlist song)
       if (Array.isArray(SITE_CONFIG.defaultPlaylistSongs) && SITE_CONFIG.defaultPlaylistSongs.length > 0) {
         currentPlaylist = SITE_CONFIG.defaultPlaylistSongs.map(s => ({
           name: s.name || "Wedding Melody",
@@ -1525,8 +2148,23 @@
         return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
       }
 
+      function updatePlayStateUI(playing) {
+        if (playing) {
+          playIconSvg.classList.add("hidden");
+          pauseIconSvg.classList.remove("hidden");
+          floatingMusicBtn.classList.remove("vinyl-paused");
+          playerTrackImg.classList.remove("vinyl-paused");
+        } else {
+          playIconSvg.classList.remove("hidden");
+          pauseIconSvg.classList.add("hidden");
+          floatingMusicBtn.classList.add("vinyl-paused");
+          playerTrackImg.classList.add("vinyl-paused");
+        }
+      }
+
       function playTrack(index, autoplay = true) {
         if (!currentPlaylist.length) return;
+        isRevealAudioActive = false;
         currentTrackIndex = ((index % currentPlaylist.length) + currentPlaylist.length) % currentPlaylist.length;
         const track = currentPlaylist[currentTrackIndex];
 
@@ -1550,19 +2188,42 @@
         }
       }
 
-      function updatePlayStateUI(playing) {
-        if (playing) {
-          playIconSvg.classList.add("hidden");
-          pauseIconSvg.classList.remove("hidden");
-          floatingMusicBtn.classList.remove("vinyl-paused");
-          playerTrackImg.classList.remove("vinyl-paused");
-        } else {
-          playIconSvg.classList.remove("hidden");
-          pauseIconSvg.classList.add("hidden");
-          floatingMusicBtn.classList.add("vinyl-paused");
-          playerTrackImg.classList.add("vinyl-paused");
+      // Exposed helper: plays the preloaded Sajan Sajan remix when the user scratches the wedding date
+      window.playRevealWeddingAudio = function () {
+        if (!revealTrack || !revealTrack.url) return;
+        if (isRevealAudioActive && !audioEl.paused) return;
+
+        collapseBannerIntoIcon();
+        isRevealAudioActive = true;
+
+        if (audioEl.src !== revealTrack.url) {
+          audioEl.src = revealTrack.url;
+          audioEl.load();
         }
-      }
+        audioEl.currentTime = 0;
+
+        playerTrackName.textContent = revealTrack.name;
+        playerTrackArtist.textContent = revealTrack.artist;
+        playerTrackImg.src = revealTrack.image || "https://placehold.co/200x200/171614/c5a059?text=11.02.27";
+
+        audioEl.play().then(() => {
+          isPlaying = true;
+          updatePlayStateUI(true);
+        }).catch(err => {
+          console.log("Reveal audio gesture check:", err);
+        });
+      };
+
+      // Exposed helper: stops the Sajan Sajan reveal audio when navigating to the gallery view
+      window.stopRevealWeddingAudio = function () {
+        if (isRevealAudioActive) {
+          audioEl.pause();
+          audioEl.currentTime = 0;
+          isRevealAudioActive = false;
+          isPlaying = false;
+          updatePlayStateUI(false);
+        }
+      };
 
       audioEl.addEventListener("play", () => {
         isPlaying = true;
@@ -1594,6 +2255,12 @@
       });
 
       audioEl.addEventListener("ended", () => {
+        if (isRevealAudioActive) {
+          // Keep Sajan Sajan playing gently while on the wedding announcement page
+          audioEl.currentTime = 0;
+          audioEl.play().catch(() => {});
+          return;
+        }
         if (currentPlaylist.length > 1) {
           let nextIdx = (currentTrackIndex + 1) % currentPlaylist.length;
           playTrack(nextIdx, true);
@@ -1611,10 +2278,12 @@
         }
       });
 
-      // When clicked on the music icon, retract banner if still open, start music if not yet loaded, and open player
+      // When clicked on the music icon:
+      // - If Sajan Sajan reveal audio is active (playing or paused after scratch), open player showing Sajan Sajan controls
+      // - Otherwise (before scratch), play the already-configured default playlist song directly
       floatingMusicBtn?.addEventListener("click", () => {
         collapseBannerIntoIcon();
-        if (!audioEl.src && currentPlaylist.length > 0) {
+        if (!isRevealAudioActive && !isPlaying && currentPlaylist.length > 0) {
           const randomIndex = Math.floor(Math.random() * currentPlaylist.length);
           playTrack(randomIndex, true);
         }
@@ -1636,9 +2305,23 @@
       });
 
       playerPlayPauseBtn?.addEventListener("click", () => {
+        if (isRevealAudioActive) {
+          if (audioEl.paused) {
+            audioEl.play().then(() => {
+              isPlaying = true;
+              updatePlayStateUI(true);
+            });
+          } else {
+            audioEl.pause();
+            isPlaying = false;
+            updatePlayStateUI(false);
+          }
+          return;
+        }
+
         if (!currentPlaylist.length) return;
         if (audioEl.paused) {
-          if (!audioEl.src && currentPlaylist.length > 0) {
+          if ((!audioEl.src || audioEl.src === revealTrack?.url) && currentPlaylist.length > 0) {
             playTrack(currentTrackIndex, true);
           } else {
             audioEl.play().then(() => {
@@ -1749,6 +2432,7 @@
         `;
 
         itemEl.addEventListener("click", () => {
+          isRevealAudioActive = false;
           currentTrackIndex = idx;
           const audioEl = document.getElementById("globalAudioPlayer");
           audioEl.src = song.url;
@@ -2384,6 +3068,11 @@
     }
 
     function showEngagementGalleryView() {
+      // Stop the wedding date reveal audio when moving to the gallery page
+      if (typeof window.stopRevealWeddingAudio === "function") {
+        window.stopRevealWeddingAudio();
+      }
+
       const landing = document.getElementById("landingPortalView");
       const gallery = document.getElementById("engagementGalleryView");
       const gateModal = document.getElementById("passcodeGateModal");
@@ -2406,6 +3095,7 @@
       if (gallery) gallery.classList.add("hidden");
       if (landing) landing.classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "instant" });
+      if (gothamController) gothamController.resize();
     }
 
     function initInvitationAndPasscodeGate() {
@@ -2548,10 +3238,11 @@
     window.onload = function () {
       initParticles();
       animateAmbientParticles();
+      gothamController = initGothamRevealAnimation();
       initScratchCard();
+      initMusicPlayer();
       initInvitationAndPasscodeGate();
       updateMasterVideoAndHeroOnScroll();
-      initMusicPlayer();
     };
   </script>
 </body>
