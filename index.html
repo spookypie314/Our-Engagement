@@ -829,8 +829,8 @@
   <!-- ==========================================================================
        IMMERSE MUSIC WIDGET & PLAYER OVERLAY (ATTACHED ICON + BAR DESIGN)
        ========================================================================== -->
-  <!-- Hidden Audio Element (Preloaded on load) -->
-  <audio id="globalAudioPlayer" preload="auto"></audio>
+  <!-- Hidden Audio Element (Preloaded on load; no crossorigin attribute so raw.githubusercontent.com redirects never fail CORS) -->
+  <audio id="globalAudioPlayer" preload="auto" playsinline></audio>
 
   <!-- Unified Bottom-Left Music Icon & Attached Flashcard Container -->
   <div class="fixed bottom-6 left-4 sm:left-6 z-40 flex items-center pointer-events-none max-w-[calc(100vw-2rem)]">
@@ -1894,15 +1894,16 @@
     let hasTriggeredScratchExperience = false;
 
     function triggerScratchExperienceOnce() {
+      // Always try to start/unlock audio inside the direct user touch/mouse gesture
+      if (typeof window.playRevealWeddingAudio === "function") {
+        window.playRevealWeddingAudio();
+      }
+
       if (hasTriggeredScratchExperience) return;
       hasTriggeredScratchExperience = true;
 
-      // Start the Gotham video animation and play Sajan Sajan audio immediately on first scratch stroke
       if (gothamController) {
         gothamController.start();
-      }
-      if (typeof window.playRevealWeddingAudio === "function") {
-        window.playRevealWeddingAudio();
       }
     }
 
@@ -1950,7 +1951,6 @@
 
       function scratchAt(x, y) {
         if (!scratchCtx || isRevealed) return;
-        triggerScratchExperienceOnce();
         scratchCtx.globalCompositeOperation = "destination-out";
         scratchCtx.beginPath();
         scratchCtx.arc(x, y, 32, 0, Math.PI * 2, false);
@@ -1974,9 +1974,18 @@
         };
       }
 
+      scratchCanvas.addEventListener("pointerdown", (e) => {
+        if (isRevealed) return;
+        isScratching = true;
+        triggerScratchExperienceOnce();
+        const pos = getMousePos(scratchCanvas, e);
+        scratchAt(pos.x, pos.y);
+      });
+
       scratchCanvas.addEventListener("mousedown", (e) => {
         if (isRevealed) return;
         isScratching = true;
+        triggerScratchExperienceOnce();
         const pos = getMousePos(scratchCanvas, e);
         scratchAt(pos.x, pos.y);
       });
@@ -1994,6 +2003,7 @@
       scratchCanvas.addEventListener("touchstart", (e) => {
         if (isRevealed) return;
         isScratching = true;
+        triggerScratchExperienceOnce();
         const pos = getTouchPos(scratchCanvas, e);
         scratchAt(pos.x, pos.y);
         e.preventDefault();
@@ -2008,6 +2018,10 @@
 
       scratchCanvas.addEventListener("touchend", () => {
         isScratching = false;
+        // Mobile Safari/Chrome sometimes require touchend/click activation to finalize audio unlock
+        if (typeof window.playRevealWeddingAudio === "function") {
+          window.playRevealWeddingAudio();
+        }
       });
     }
 
@@ -2189,36 +2203,52 @@
       }
 
       // Exposed helper: plays the preloaded Sajan Sajan remix when the user scratches the wedding date
+      let isStartingRevealAudio = false;
       window.playRevealWeddingAudio = function () {
         if (!revealTrack || !revealTrack.url) return;
-        if (isRevealAudioActive && !audioEl.paused) return;
+        // If already playing Sajan Sajan or currently starting it, do nothing
+        if ((isRevealAudioActive && !audioEl.paused) || isStartingRevealAudio) return;
 
         collapseBannerIntoIcon();
         isRevealAudioActive = true;
+        isStartingRevealAudio = true;
 
-        if (audioEl.src !== revealTrack.url) {
+        // Only assign src if not already pointing to revealTrack (preserves preloaded buffer across refreshes!)
+        if (!audioEl.src || audioEl.src !== revealTrack.url) {
           audioEl.src = revealTrack.url;
           audioEl.load();
         }
-        audioEl.currentTime = 0;
+
+        audioEl.muted = false;
+        audioEl.volume = volumeSlider ? Number(volumeSlider.value) : 1;
 
         playerTrackName.textContent = revealTrack.name;
         playerTrackArtist.textContent = revealTrack.artist;
         playerTrackImg.src = revealTrack.image || "https://placehold.co/200x200/171614/c5a059?text=11.02.27";
 
-        audioEl.play().then(() => {
-          isPlaying = true;
-          updatePlayStateUI(true);
-        }).catch(err => {
-          console.log("Reveal audio gesture check:", err);
-        });
+        const playPromise = audioEl.play();
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            isStartingRevealAudio = false;
+            isPlaying = true;
+            updatePlayStateUI(true);
+          }).catch((err) => {
+            console.warn("Reveal audio play retry needed:", err);
+            isStartingRevealAudio = false;
+            isPlaying = false;
+            updatePlayStateUI(false);
+          });
+        } else {
+          isStartingRevealAudio = false;
+        }
       };
 
       // Exposed helper: stops the Sajan Sajan reveal audio when navigating to the gallery view
       window.stopRevealWeddingAudio = function () {
+        isStartingRevealAudio = false;
         if (isRevealAudioActive) {
           audioEl.pause();
-          audioEl.currentTime = 0;
+          try { audioEl.currentTime = 0; } catch (e) {}
           isRevealAudioActive = false;
           isPlaying = false;
           updatePlayStateUI(false);
@@ -3235,7 +3265,10 @@
       requestAnimationFrame(animateAmbientParticles);
     }
 
-    window.onload = function () {
+    // Initialize immediately on DOMContentLoaded so audio preloads before waiting for slow external assets
+    function bootstrapApp() {
+      if (window.__appBootstrapped) return;
+      window.__appBootstrapped = true;
       initParticles();
       animateAmbientParticles();
       gothamController = initGothamRevealAnimation();
@@ -3243,7 +3276,13 @@
       initMusicPlayer();
       initInvitationAndPasscodeGate();
       updateMasterVideoAndHeroOnScroll();
-    };
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
   </script>
 </body>
 </html>
