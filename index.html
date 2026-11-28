@@ -307,7 +307,7 @@
       100% { transform: scale(1.035); }
     }
     .gotham-scene-panel.is-active .cinematic-drift {
-      animation: subtleTitleDrift 4.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      animation: subtleTitleDrift 4.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
 
     /* Vibrant Border Glow */
@@ -431,7 +431,7 @@
             <!-- Interactive Golden Scratch Canvas Layer -->
             <canvas id="scratchCanvas" class="absolute inset-0 z-30 w-full h-full cursor-crosshair touch-none"></canvas>
 
-            <!-- Gotham Motion Invitation Video Stage (Exact Same 16:9 Frame, Date Hits at 18s & Holds Permanently) -->
+            <!-- Gotham Motion Invitation Video Stage (Exact Same 16:9 Frame, Date Hits at 19.0s & Holds Permanently) -->
             <div
               id="scratchSecretContent"
               class="absolute inset-0 z-10 w-full h-full overflow-hidden bg-[#14171d] opacity-0 transition-opacity duration-300"
@@ -550,7 +550,7 @@
               <!-- Rain & Flying Bats Canvas -->
               <canvas id="gothamFxCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
-              <!-- SCENE 1: Dark Rainy Teaser (0.0s – 4.3s) -->
+              <!-- SCENE 1: Dark Rainy Teaser (0.0s – 4.6s) -->
               <div
                 id="gothamSceneTeaser"
                 class="gotham-scene-panel scene-panel absolute inset-0 flex flex-col items-center justify-center text-center px-3 opacity-0 translate-y-2 pointer-events-none"
@@ -563,7 +563,7 @@
                 </h3>
               </div>
 
-              <!-- SCENE 2: Batman Shadow in Rain (4.3s – 8.8s) -->
+              <!-- SCENE 2: Batman Shadow in Rain (4.6s – 9.4s) -->
               <div
                 id="gothamSceneOfficial"
                 class="gotham-scene-panel scene-panel absolute inset-0 flex flex-col items-center justify-end pb-[10%] text-center px-3 opacity-0 translate-y-2 pointer-events-none"
@@ -576,7 +576,7 @@
                 </p>
               </div>
 
-              <!-- SCENE 3: Gotham Skyline & Bat-Signal (8.8s – 13.6s) -->
+              <!-- SCENE 3: Gotham Skyline & Bat-Signal (9.4s – 14.3s) -->
               <div
                 id="gothamSceneSkyline"
                 class="gotham-scene-panel scene-panel absolute inset-0 flex flex-col items-center justify-end pb-[15%] text-center px-3 opacity-0 translate-y-2 pointer-events-none"
@@ -589,7 +589,7 @@
                 </p>
               </div>
 
-              <!-- SCENE 4: Crimson Poster (13.6s – 18.0s) -->
+              <!-- SCENE 4: Crimson Poster (14.3s – 19.0s) -->
               <div
                 id="gothamScenePoster"
                 class="gotham-scene-panel scene-panel absolute inset-0 flex items-center justify-between px-4 sm:px-8 py-3 opacity-0 scale-[0.985] pointer-events-none"
@@ -625,7 +625,7 @@
                 </div>
               </div>
 
-              <!-- SCENE 5: Save The Date Finale (Hits right at 18.0s and holds permanently!) -->
+              <!-- SCENE 5: Save The Date Finale (Hits right at 19.0s and holds permanently!) -->
               <div
                 id="gothamSceneFinale"
                 class="gotham-scene-panel scene-panel absolute inset-0 flex flex-col items-center justify-center text-center px-3 opacity-0 scale-[0.98] pointer-events-none"
@@ -1639,7 +1639,7 @@
 
     // ==========================================================================
     // GOTHAM MOTION INVITATION CONTROLLER
-    // Calibrated so the final wedding date (11.02.27) lands right at the 18th second
+    // Calibrated so the final wedding date (11.02.27) lands right at 19.0s
     // with lush, staggered, smooth pacing and stops permanently on the date!
     // ==========================================================================
     let gothamController = null;
@@ -1657,13 +1657,13 @@
       if (!stageEl || !fxCanvas) return null;
       const ctx = fxCanvas.getContext("2d");
 
-      // Exact 18.0s lead-in across Scenes 1–4 so Scene 5 (11.02.27) reveals at 18.0s!
-      const DATE_REVEAL_TIME = 18.0;
+      // Exact 19.0s lead-in across Scenes 1–4 so Scene 5 (11.02.27) reveals at 19.0s!
+      const DATE_REVEAL_TIME = 19.0;
       const SCENES = [
         {
           id: 0,
           start: 0.0,
-          end: 4.3,
+          end: 4.6,
           panelId: "gothamSceneTeaser",
           backdrop: "linear-gradient(180deg, #1b212c 0%, #151821 55%, #231218 100%)",
           showShadow: false,
@@ -1674,8 +1674,8 @@
         },
         {
           id: 1,
-          start: 4.3,
-          end: 8.8,
+          start: 4.6,
+          end: 9.4,
           panelId: "gothamSceneOfficial",
           backdrop: "linear-gradient(160deg, #c9252b 0%, #7d1116 100%)",
           showShadow: true,
@@ -1686,8 +1686,8 @@
         },
         {
           id: 2,
-          start: 8.8,
-          end: 13.6,
+          start: 9.4,
+          end: 14.3,
           panelId: "gothamSceneSkyline",
           backdrop: "linear-gradient(180deg, #28101c 0%, #3b1324 52%, #1d0912 100%)",
           showShadow: false,
@@ -1698,8 +1698,8 @@
         },
         {
           id: 3,
-          start: 13.6,
-          end: 18.0,
+          start: 14.3,
+          end: 19.0,
           panelId: "gothamScenePoster",
           backdrop: "linear-gradient(135deg, #d8383b 0%, #c82a2d 55%, #a81c20 100%)",
           showShadow: false,
@@ -1710,7 +1710,7 @@
         },
         {
           id: 4,
-          start: 18.0,
+          start: 19.0,
           end: 9999,
           panelId: "gothamSceneFinale",
           backdrop: "linear-gradient(180deg, #171a22 0%, #1d1117 65%, #2b1016 100%)",
@@ -1886,7 +1886,7 @@
         if (isRunning && !isCompleted) {
           elapsed += dt;
           if (elapsed >= DATE_REVEAL_TIME) {
-            // Land at 18.0s on Scene 5 (11.02.27) and hold permanently!
+            // Land at 19.0s on Scene 5 (11.02.27) and hold permanently!
             elapsed = DATE_REVEAL_TIME;
             isCompleted = true;
           }
@@ -3331,8 +3331,3 @@
   </script>
 </body>
 </html>
-```
-
-I've calibrated the Gotham reveal timeline and animations so the **`11.02.27`** finale hits right at the **18th second** to resonate with your audio:
-- **Exact 18.0-Second Date Drop**: Scenes 1–4 now pace smoothly across `0.0s → 4.3s → 8.8s → 13.6s → 18.0s`, landing on **`11.02.27`** at `18.0s` and holding there while the music continues.
-- **Smoother Cinematic Pacing**: Added staggered text entrances (`scene-stagger-1/2/3`), longer `1.15s` cross-dissolve transitions, and a continuous slow camera drift (`cinematic-drift` and backdrop zoom) across each scene so every frame feels fluid and alive.
