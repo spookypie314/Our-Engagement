@@ -1658,12 +1658,12 @@
       const ctx = fxCanvas.getContext("2d");
 
       // Exact 19.0s lead-in across Scenes 1–4 so Scene 5 (11.02.27) reveals at 19.0s!
-      const DATE_REVEAL_TIME = 19.0;
+      const DATE_REVEAL_TIME = 18.5;
       const SCENES = [
         {
           id: 0,
           start: 0.0,
-          end: 4.6,
+          end: 4.4,
           panelId: "gothamSceneTeaser",
           backdrop: "linear-gradient(180deg, #1b212c 0%, #151821 55%, #231218 100%)",
           showShadow: false,
@@ -1674,8 +1674,8 @@
         },
         {
           id: 1,
-          start: 4.6,
-          end: 9.4,
+          start: 4.4,
+          end: 9.2,
           panelId: "gothamSceneOfficial",
           backdrop: "linear-gradient(160deg, #c9252b 0%, #7d1116 100%)",
           showShadow: true,
@@ -1686,8 +1686,8 @@
         },
         {
           id: 2,
-          start: 9.4,
-          end: 14.3,
+          start: 9.2,
+          end: 14.0,
           panelId: "gothamSceneSkyline",
           backdrop: "linear-gradient(180deg, #28101c 0%, #3b1324 52%, #1d0912 100%)",
           showShadow: false,
@@ -1698,8 +1698,8 @@
         },
         {
           id: 3,
-          start: 14.3,
-          end: 19.0,
+          start: 14.0,
+          end: 18.5,
           panelId: "gothamScenePoster",
           backdrop: "linear-gradient(135deg, #d8383b 0%, #c82a2d 55%, #a81c20 100%)",
           showShadow: false,
@@ -1710,7 +1710,7 @@
         },
         {
           id: 4,
-          start: 19.0,
+          start: 18.5,
           end: 9999,
           panelId: "gothamSceneFinale",
           backdrop: "linear-gradient(180deg, #171a22 0%, #1d1117 65%, #2b1016 100%)",
